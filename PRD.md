@@ -4,7 +4,7 @@
 |---|---|
 | Owner | Ega Guntara |
 | Status | Requirements agreed — ready for M0 |
-| Last updated | 2026-11-27 |
+| Last updated | 2026-12-02 |
 | Plan doc (with timeline) | https://claude.ai/artifact/SwecmHxCJkBfm1Ssnr9EeW |
 
 ---
@@ -150,7 +150,7 @@ Bot: ✅ Jadwal #1 disimpan: "jangan lupa absen", 10:00, Senin–Jumat
 
 | Layer | Choice |
 |---|---|
-| Language | Python 3.11 (match the Pi: Raspberry Pi OS Bookworm) |
+| Language | Python 3.12 on laptop and Pi (the Pi follows the laptop; on the Pi it is installed with `uv`). Pi 4, SSD boot, Raspberry Pi OS Lite 64-bit |
 | WhatsApp | **neonize 0.12.4** (Python binding of whatsmeow, unofficial, multi-device). Tested API notes are in CLAUDE.md |
 | Storage | SQLite, one DB file per bot |
 | Scheduling | APScheduler, with jobs persisted in the DB |
@@ -161,7 +161,7 @@ Bot: ✅ Jadwal #1 disimpan: "jangan lupa absen", 10:00, Senin–Jumat
 
 Proposed layout:
 ```
-wa-assistant/
+personal-assistant/
 ├── CLAUDE.md, PRD.md, README.md
 ├── requirements.txt, .gitignore, .env.example
 ├── assistant/
@@ -247,4 +247,4 @@ Data model (draft):
 2. Family group trigger rule (decided in F3).
 3. Which categories count as needs / wants / savings for 50/30/20 (set when categories are created).
 4. Entries logged on the 24th after the 23:00 report: the period still includes them. Resend the report on request with `laporan`, or send it at 23:59?
-5. Laptop OS (affects M0 steps only).
+5. ~~Laptop OS~~ Answered 2 Dec: Windows 10.

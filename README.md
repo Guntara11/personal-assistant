@@ -1,4 +1,4 @@
-# wa-assistant
+# personal-assistant
 
 Two WhatsApp bots (personal + family) from one Python codebase, running 24/7 on a Raspberry Pi.
 Requirements and milestones: [PRD.md](PRD.md). Working notes: [CLAUDE.md](CLAUDE.md).
@@ -11,14 +11,14 @@ Requirements and milestones: [PRD.md](PRD.md). Working notes: [CLAUDE.md](CLAUDE
 
 ## Laptop setup (Windows, PowerShell)
 ```powershell
-py -3.X -m venv .venv          # X = the Pi's Python minor version (see PRD §10)
+py -3.12 -m venv .venv          # same minor version as the Pi
 .venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 ```
 
 ## Deploy to the Pi
 ```bash
-cd ~/wa-assistant && git pull && .venv/bin/pip install -r requirements.txt && sudo systemctl restart wa-personal
+cd ~/personal-assistant && git pull && .venv/bin/pip install -r requirements.txt && sudo systemctl restart wa-personal
 ```
 
 ## Rules

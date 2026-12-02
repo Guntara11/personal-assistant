@@ -10,7 +10,9 @@ Two WhatsApp bots from one Python codebase, running 24/7 on a Raspberry Pi. The 
 - Requirements: **agreed** (PRD.md).
 - Plan doc with timeline: https://claude.ai/artifact/SwecmHxCJkBfm1Ssnr9EeW. It still describes M0/M7 as Pi-first; PRD.md is newer: laptop dev + deploy to the Pi.
 - Code: only a tested **prototype** in `prototype/` (see below). The real project structure has not been created yet.
-- **Next step: M0** (laptop + Pi setup, spare number #1, git repo). Ask Ega which OS his laptop runs before giving M0 steps.
+- Repo: https://github.com/Guntara11/personal-assistant (private, branch `main`). LF line endings forced by `.gitattributes`.
+- **M0 in progress** (started 2 Dec, ~4 days behind the PRD dates; re-plan dates after M0). Done: L1–L3 (laptop venv, Python 3.12.1, neonize imports; ignore rules), repo pushed. Open: Pi (P1–P4), spare number (N1). Pi plan: flash Lite 64-bit to SSD with Imager (key-only SSH), Python 3.12 via uv, venv made with that python + pip, read-only deploy key, clone to `~/personal-assistant`.
+- Laptop: Windows 10, PowerShell. Claude Code writes laptop files (agreed 2 Dec). Laptop SSH key `~/.ssh/id_ed25519` is **not** on GitHub; laptop pushes over HTTPS (Git Credential Manager).
 
 ## How Ega wants to work (important)
 - **Agree before building.** Confirm goals and milestones before writing code. In the planning session, code was written too early and Ega stopped it to set goals first. Don't jump ahead of the current milestone.
@@ -23,7 +25,9 @@ Two WhatsApp bots from one Python codebase, running 24/7 on a Raspberry Pi. The 
 ## Decisions already made (don't reopen without reason)
 | Topic | Decision |
 |---|---|
-| Language / runtime | Python 3.11 (Pi: Raspberry Pi OS Bookworm, 64-bit `aarch64`) |
+| Language / runtime | Python **3.12** on both machines: the Pi follows the laptop's version (decided 2 Dec). The Pi's OS ships a different Python, so the Pi gets 3.12 via `uv` (prebuilt, no compiling) |
+| Pi hardware / OS | Raspberry Pi 4, **SSD boot**, Raspberry Pi OS Lite 64-bit (current = Debian 13 Trixie), `aarch64`. A new Pi, set up from scratch |
+| Spare number #1 | An **eSIM in Ega's main phone**, registered in **WhatsApp Business** (his personal WhatsApp stays separate). Keep the prepaid number active (masa aktif) and two-step verification on |
 | WhatsApp library | **neonize 0.12.4** (unofficial; whatsmeow-based). Chosen over Baileys/Node because Ega prefers Python |
 | Official Cloud API | Not now (needs business verification + public HTTPS webhook). Possible fallback |
 | Storage | SQLite, one DB per bot |
